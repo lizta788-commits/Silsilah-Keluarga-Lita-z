@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pohon Keluarga</title>
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background-color: #fff8dc;
+        margin: 0;
+        padding: 20px;
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-size: 1.6em;
+        color: #444;
+    }
+    .scroll-container {
+        overflow-x: auto;
+        padding-bottom: 15px;
+    }
+    .tree {
+        display: flex;
+        justify-content: center;
+        min-width: max-content;
+    }
+    .tree ul {
+        padding-top: 20px;
+        position: relative;
+        display: table;
+        margin: auto;
+    }
+    .tree li {
+        display: table-cell;
+        text-align: center;
+        position: relative;
+        padding: 20px 10px 0 10px;
+        vertical-align: top;
+    }
+    .tree li::before, .tree li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 50%;
+        border-top: 2px solid #bbb;
+        width: 50%;
+        height: 20px;
+    }
+    .tree li::after {
+        right: auto;
+        left: 50%;
+        border-left: 2px solid #bbb;
+    }
+    .tree li:only-child::before,
+    .tree li:only-child::after {
+        display: none;
+    }
+    .tree li:only-child { padding-top: 0; }
+    .tree li:first-child::before, .tree li:last-child::after {
+        border: 0 none;
+    }
+    .tree li:last-child::before {
+        border-right: 2px solid #bbb;
+        border-radius: 0 5px 0 0;
+    }
+    .tree li:first-child::after {
+        border-radius: 5px 0 0 0;
+    }
+    .box {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 10px;
+        border: 1px solid rgba(0,0,0,0.15);
+        box-shadow: 1px 1px 5px rgba(0,0,0,0.08);
+        font-weight: 500;
+        white-space: nowrap;
+        position: relative;
+        min-width: 100px;
+    }
+    .role {
+        display: block;
+        font-size: 0.75em;
+        color: rgba(0,0,0,0.6);
+        margin-top: 2px;
+        font-style: italic;
+    }
+    /* Generasi warna pastel */
+    .gen1 { background-color: #ffe4b5; }
+    .gen2 { background-color: #ffd7ba; }
+    .gen3 { background-color: #c7f9cc; }
+    .gen4 { background-color: #a0c4ff; }
+    .gen5 { background-color: #ffadad; }
+    .gen6 { background-color: #b5ead7; }
+</style>
+</head>
+<body>
+
+<h2>Buyut dari Kakek (mama)</h2>
+<div class="scroll-container">
+<div class="tree">
+    <ul>
+        <li>
+            <div class="box gen1">Sahar 💍 Ida<span class="role">Buyut</span></div>
+            <ul>
+                <li>
+                    <div class="box gen2">Zainal Abidin 💍 Nurjannah<span class="role">Anak & Menantu</span></div>
+                    <ul>
+                        <li>
+                            <div class="box gen3">Amir Hamzah 💍 Maimunah<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Fauzan Azima<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Alya<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li><div class="box gen3">Hendri<span class="role">Cucu (Belum menikah)</span></div></li>
+                        <li>
+                            <div class="box gen3">Asia 💍 Joko Sandra<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Nadila Chintya<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Saskia Elvaretta<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Savira Razani<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box gen3">Yenni 💍 Indra Gunawan<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Lita Zahira Gunawan<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Naufal Ihsan Ibrahim<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box gen3">Febriyanti 💍 Fauzi Hidayat<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Fauziah Callysta Hidayat<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Salman Alfarisi<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Al<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <div class="box gen2">Paris 💍 Jon<span class="role">Anak & Menantu</span></div>
+                    <ul>
+                        <li><div class="box gen3">Sulfa<span class="role">Cucu (Belum menikah)</span></div></li>
+                    </ul>
+                </li>
+                <li>
+                    <div class="box gen2">Rohima 💍 Idris<span class="role">Anak & Menantu</span></div>
+                    <ul>
+                        <li><div class="box gen3">Odi<span class="role">Cucu (Belum menikah)</span></div></li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+</div>
+
+<h2>Buyut dari Nenek (mama)</h2>
+<div class="scroll-container">
+<div class="tree">
+    <ul>
+        <li>
+            <div class="box gen1">Abdul Aroni 💍 Mahida<span class="role">Buyut</span></div>
+            <ul>
+                <li>
+                    <div class="box gen2">Arifin 💍 Anik<span class="role">Anak & Menantu</span></div>
+                </li>
+                <li><div class="box gen2">Nurhayati<span class="role">Anak (Tidak menikah)</span></div></li>
+                <li>
+                    <div class="box gen2">Nurjannah 💍 Zainal Abidin<span class="role">Anak & Menantu</span></div>
+                    <ul>
+                        <li>
+                            <div class="box gen3">Amir Hamzah 💍 Maimunah<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Fauzan Azima<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Alya<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li><div class="box gen3">Hendri<span class="role">Cucu (Tidak menikah)</span></div></li>
+                        <li>
+                            <div class="box gen3">Asia 💍 Joko Sandra<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Nadila Chintya<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Saskia Elvaretta<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Savira Razani<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box gen3">Yenni 💍 Indra Gunawan<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Lita Zahira Gunawan<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Naufal Ihsan Ibrahim<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                        <li>
+                            <div class="box gen3">Febriyanti 💍 Fauzi Hidayat<span class="role">Cucu & Menantu</span></div>
+                            <ul>
+                                <li><div class="box gen4">Fauziah Callysta Hidayat<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Salman Alfarisi<span class="role">Cicit</span></div></li>
+                                <li><div class="box gen4">Al<span class="role">Cicit</span></div></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
+
+<h2>Ayah Buyut dari Kakek (Papa)</h2>
+<div class="scroll-container">
+<div class="tree">
+<ul>
+    <li>
+        <div class="box gen1">Husin 💍 Tidak diketahui<span class="role">Buyut</span></div>
+        <ul>
+            <li>
+                <div class="box gen2">Ibrahim 💍 Saromah<span class="role">Anak & Menantu</span></div>
+                <ul>
+                    <li>
+                        <div class="box gen3">Samin 💍 Rofaah<span class="role">Cucu & Menantu</span></div>
+                        <ul>
+                            <li>
+                                <div class="box gen4">Lisda 💍 Syumiryadi<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li>
+                                        <div class="box gen5">Yanuardi Apriza 💍 Utari<span class="role">Canggah & Menantu</span></div>
+                                        <ul>
+                                            <li><div class="box gen6">Arumi<span class="role">Anak Canggah</span></div></li>
+                                        </ul>
+                                    </li>
+                                    <li><div class="box gen5">Afriandi Apriza<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li>
+                                        <div class="box gen5">Muh. Ramadhan 💍 Kintan Dwi<span class="role">Canggah & Menantu</span></div>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Rosadi Samin 💍 Yuna<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li>
+                                        <div class="box gen5">Diki Julyadi 💍 Pio Yulanda<span class="role">Canggah & Menantu</span></div>
+                                        <ul>
+                                            <li><div class="box gen6">Keifano<span class="role">Anak Canggah</span></div></li>
+                                            <li><div class="box gen6">Kelana<span class="role">Anak Canggah</span></div></li>
+                                        </ul>
+                                    </li>
+                                    <li><div class="box gen5">Delvi Oktarina<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Desta Riyadi<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Jhoni Trisno 💍 Ros<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li>
+                                        <div class="box gen5">Widya Rosalina 💍 Andre Saputra<span class="role">Canggah & Menantu</span></div>
+                                        <ul>
+                                            <li><div class="box gen6">Alvarendra<span class="role">Anak Canggah</span></div></li>
+                                        </ul>
+                                    </li>
+                                    <li><div class="box gen5">Muhammad Hafiz<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Trisna Hidayat<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Ghania Shila<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Toni Ibrahim 💍 Alin<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li><div class="box gen5">Muhammad Micko<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Yozha<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Daffa<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Marsha<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Aleq Ibrahim 💍 Tina<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li><div class="box gen5">Raisah Filzah Ibrahim<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Orvin Raehan Ibrahim<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Indra Gunawan 💍 Yenni<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li><div class="box gen5">Lita Zahira Gunawan<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Naufal Ihsan Ibrahim<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <div class="box gen4">Lili Aprianti 💍 Chaerul<span class="role">Cicit & Menantu</span></div>
+                                <ul>
+                                    <li><div class="box gen5">Fakhirah Maritza Erly<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Atmam Erly<span class="role">Canggah (Belum menikah)</span></div></li>
+                                    <li><div class="box gen5">Fiqah Erly<span class="role">Canggah (Belum menikah)</span></div></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li><div class="box gen3">A. Karim<span class="role">Anak (Status tidak diketahui)</span></div></li>
+                    <li><div class="box gen3">Ruslan<span class="role">Anak (Status tidak diketahui)</span></div></li>
+                </ul>
+            </li>
+        </ul>
+    </li>
+</ul>
+</div>
+
+<h2>Buyut dari nenek (papa)</h2>
+<div class="scroll-container">
+<div class="tree">
+<ul>
+    <li>
+        <div class="box gen1">Arsah 💍 Tidak diketahui</div>
+        <ul>
+            <li><div class="box gen2">Maniah<span class="role">Status tidak diketahui</span></div></li>
+            <li><div class="box gen2">Samiun<span class="role">Status tidak diketahui</span></div></li>
+            <li>
+                <div class="box gen2">Rofa'ah 💍 Samin</div>
+                <ul>
+                    <li>
+                        <div class="box gen3">Lisdah 💍 Syumiryadi</div>
+                        <ul>
+                            <li>
+                                <div class="box gen4">Yanuardi Apriza 💍 Utari</div>
+                                <ul>
+                                    <li><div class="box gen5">Arumi</div></li>
+                                </ul>
+                            </li>
+                            <li><div class="box gen4">Afriandi<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Muh Ramadhan 💍 Kintan Dwi</div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Rosadi Samin 💍 Yuna</div>
+                        <ul>
+                            <li>
+                                <div class="box gen4">Diki Julyadi 💍 Pio Yulanda</div>
+                                <ul>
+                                    <li><div class="box gen5">Keifano</div></li>
+                                    <li><div class="box gen5">Kelana</div></li>
+                                </ul>
+                            </li>
+                            <li><div class="box gen4">Delvi Oktarina<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Desta Riyadi<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Jhoni Trisno 💍 Ros</div>
+                        <ul>
+                            <li>
+                                <div class="box gen4">Widya Rosalina 💍 Andre Saputra</div>
+                                <ul>
+                                    <li><div class="box gen5">Alvarendra</div></li>
+                                </ul>
+                            </li>
+                            <li><div class="box gen4">Muhammad Hafiz<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Trisna Hidayat<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Ghania Shila<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Toni Ibrahim 💍 Alin</div>
+                        <ul>
+                            <li><div class="box gen4">Muhammad Micko<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Yozha<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Daffa<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Marsha<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Aleq Ibrahim 💍 Tina</div>
+                        <ul>
+                            <li><div class="box gen4">Raisah Filzah Ibrahim<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Orvin Raehan Ibrahim<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Indra Gunawan 💍 Yenni</div>
+                        <ul>
+                            <li><div class="box gen4">Lita Zahira Gunawan<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Naufal Ihsan Ibrahim<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                    <li>
+                        <div class="box gen3">Lili Aprianti 💍 Chaerul</div>
+                        <ul>
+                            <li><div class="box gen4">Fakhirah Maritza Erly<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Atmam Erly<span class="role">Belum menikah</span></div></li>
+                            <li><div class="box gen4">Fiqah Erly<span class="role">Belum menikah</span></div></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+            <li><div class="box gen2">Napiah<span class="role">Status tidak diketahui</span></div></li>
+            <li><div class="box gen2">Sukarni<span class="role">Status tidak diketahui</span></div></li>
+            <li><div class="box gen2">Emi<span class="role">Status tidak diketahui</span></div></li>
+        </ul>
+    </li>
+</ul>
+</div>
+</div>
+
+
+</div>
+
+</body>
+</html>
